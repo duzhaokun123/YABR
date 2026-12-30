@@ -19,8 +19,8 @@ public:
     void preAppSpecialize(zygisk::AppSpecializeArgs* args) override {
         auto niceName = jstr2cstr(_env, args->nice_name);
 
-        if (cstrEquals(niceName, "tv.danmaku.bili")) {
-            LOGD("load for tv.danmaku.bili");
+        if (cstrEquals(niceName, "com.bilibili.app.in")) {
+            LOGD("load for com.bilibili.app.in");
             shouldLoad = true;
         }
 
