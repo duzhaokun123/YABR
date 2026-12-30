@@ -40,7 +40,7 @@ interface Logger {
             level,
             when (message) {
                 is Throwable -> message.stackTraceToString()
-                is Array<*> -> message.contentToString()
+                is Array<*> -> message.contentDeepToString()
                 else -> message.toString()
             }
         )

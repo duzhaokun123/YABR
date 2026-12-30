@@ -22,7 +22,7 @@ object Share : BaseModule(), Core {
     fun makeShareFileUri(data: ByteArray, suffix: String): Uri {
         val shareFile = loaderContext.application.cacheDir
                 .resolve("op_cover_image")
-                .resolve("tabrshare.${suffix.removePrefix(".")}")
+                .resolve("tabrshare.${System.currentTimeMillis()}.${suffix.removePrefix(".")}")
         shareFile.parentFile?.mkdirs()
         shareFile.writeBytes(data)
         val shareUri = class_FileProvider.invokeStaticMethodAs<Uri>(
